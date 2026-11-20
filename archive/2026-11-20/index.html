@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI — Trending This Week · November 20, 2026</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1523;
+    --paper: #fff8ef;
+    --card: #ffffff;
+    --coral: #ff5a5f;
+    --mango: #ffb703;
+    --lime: #8fd94f;
+    --teal: #00c2a8;
+    --sky: #4cc9f0;
+    --link: #0b6e4f;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    font-family: "Nunito", "Trebuchet MS", sans-serif;
+    line-height: 1.55;
+    background-color: #ffe8a3;
+    background-image:
+      radial-gradient(circle at 12% 18%, #ff8fab55 0 18%, transparent 19%),
+      radial-gradient(circle at 88% 12%, #4cc9f055 0 16%, transparent 17%),
+      radial-gradient(circle at 80% 78%, #8fd94f55 0 20%, transparent 21%),
+      radial-gradient(circle at 18% 82%, #ffb70366 0 14%, transparent 15%),
+      repeating-linear-gradient(
+        -18deg,
+        #ffe8a3 0 14px,
+        #ffd56b 14px 28px
+      );
+    min-height: 100vh;
+  }
+  .page {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 2rem 1rem 3rem;
+  }
+  .page-header { margin-bottom: .25rem; }
+  .body-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 160px;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .main { min-width: 0; }
+  .timeline-rail {
+    position: sticky;
+    top: 1rem;
+    align-self: start;
+    margin-top: 2.5rem; /* match first h2 so rail lines up with content body */
+  }
+  .timeline-card {
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    background: var(--paper);
+    box-shadow: 4px 4px 0 var(--coral);
+    padding: .85rem .75rem 1rem;
+  }
+  .timeline-title {
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-weight: 700;
+    font-size: .95rem;
+    margin: 0 0 .85rem;
+    text-align: center;
+    padding: .2rem .4rem;
+    background: var(--mango);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+  }
+  .timeline {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 0.85rem;
+    position: relative;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 0.35rem;
+    top: .35rem;
+    bottom: .35rem;
+    width: 3px;
+    background: var(--ink);
+    border-radius: 2px;
+  }
+  .tl-item {
+    position: relative;
+    margin: 0 0 1rem;
+    padding: 0;
+    border: none;
+    background: none;
+    box-shadow: none;
+    font-weight: 700;
+  }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-item:hover { transform: none; box-shadow: none; }
+  .tl-dot {
+    position: absolute;
+    left: -0.72rem;
+    top: .45rem;
+    width: .7rem;
+    height: .7rem;
+    border-radius: 50%;
+    background: #fff;
+    border: 2.5px solid var(--ink);
+    z-index: 1;
+  }
+  .tl-item.current .tl-dot {
+    background: var(--coral);
+    box-shadow: 0 0 0 3px #ff5a5f44;
+  }
+  .tl-link {
+    display: flex;
+    flex-direction: column;
+    gap: .05rem;
+    padding: .35rem .5rem;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    text-decoration: none;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  a.tl-link:hover {
+    background: var(--sky);
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .tl-item.current .tl-link {
+    background: var(--ink);
+    color: var(--mango);
+    border-color: var(--ink);
+  }
+  .tl-date { font-size: .88rem; }
+  .tl-year { font-size: .7rem; opacity: .75; font-weight: 600; }
+  .tl-item.current .tl-year { color: #ffe8a3; opacity: 1; }
+  h1 {
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-weight: 700;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.02em;
+    margin: 0 0 .85rem;
+    display: inline-block;
+    padding: .2rem .55rem .35rem;
+    background: var(--ink);
+    color: var(--mango);
+    transform: rotate(-1.2deg);
+    box-shadow: 6px 6px 0 var(--coral);
+  }
+  .section-nav { margin-bottom: 1.25rem; }
+  .section-pills { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .section-pill {
+    display: inline-flex; align-items: center; gap: .35rem;
+    padding: .4rem .8rem; border-radius: 12px; text-decoration: none;
+    font-size: .85rem; font-weight: 700; border: 2.5px solid var(--ink);
+    color: var(--ink); background: var(--teal);
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: transform .12s ease, box-shadow .12s ease;
+  }
+  .section-pill:nth-child(2) { background: var(--mango); }
+  .section-pill:nth-child(3) { background: var(--sky); }
+  .section-pill:nth-child(4) { background: var(--lime); }
+  .section-pill:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 var(--ink);
+    color: var(--ink);
+  }
+  .section-pill .count {
+    font-size: .72rem; font-weight: 800; padding: .1rem .4rem;
+    border-radius: 8px; background: var(--ink); color: var(--mango);
+  }
+  .week-brief {
+    margin: 0 0 1.5rem;
+    padding: 1.1rem 1.2rem 1.25rem;
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    background: var(--paper);
+    box-shadow: 5px 5px 0 var(--teal);
+  }
+  .week-brief h2 {
+    margin-top: 0;
+    background: var(--coral);
+    color: #fff;
+  }
+  .week-brief .overview {
+    margin: .85rem 0 .75rem;
+    font-size: 1.02rem;
+    font-weight: 600;
+  }
+  .week-brief .vs-last {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem .55rem;
+    align-items: center;
+    font-size: .88rem;
+    font-weight: 700;
+  }
+  .week-brief .vs-last span {
+    display: inline-block;
+    padding: .2rem .55rem;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    background: #fff;
+  }
+  .date-nav {
+    margin-bottom: 1.25rem; padding: .4rem .7rem; border: 2.5px solid var(--ink);
+    border-radius: 12px; background: var(--paper);
+    box-shadow: 3px 3px 0 var(--coral);
+  }
+  .date-nav-row { display: flex; align-items: center; justify-content: space-between;
+                  gap: .5rem; margin-bottom: .3rem; }
+  .date-nav-row.alone { margin-bottom: 0; }
+  .date-current {
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-weight: 700; text-align: center; flex: 1; font-size: .95rem;
+    line-height: 1.2;
+  }
+  .nav-btn {
+    font-size: .78rem; font-weight: 700; text-decoration: none; color: var(--ink);
+    white-space: nowrap; min-width: 5rem; padding: .15rem .35rem;
+    border-radius: 8px; border: 2px solid transparent; line-height: 1.2;
+  }
+  .nav-btn:hover:not(.disabled) {
+    background: var(--lime); border-color: var(--ink);
+  }
+  .date-nav-row .nav-btn:last-child { text-align: right; }
+  .nav-btn.disabled { color: #1a152366; pointer-events: none; }
+  h2 {
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-weight: 700; font-size: 1.65rem; margin-top: 2.5rem;
+    scroll-margin-top: 1rem; display: inline-block;
+    padding: .15rem .55rem; background: var(--mango);
+    border: 2.5px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
+    transform: rotate(-0.6deg);
+  }
+  #top-questions { background: var(--lime); }
+  #notable-papers { background: var(--sky); }
+  .card-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+               column-gap: .85rem; row-gap: 4rem; margin: .85rem 0 1.25rem; }
+  @media (max-width: 1100px) {
+    .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 860px) {
+    .body-row { grid-template-columns: 1fr; }
+    .timeline-rail {
+      position: static;
+      order: -1;
+      margin-top: 0;
+      margin-bottom: .5rem;
+    }
+    .timeline {
+      display: flex; flex-wrap: wrap; gap: .5rem; padding: 0;
+    }
+    .timeline::before { display: none; }
+    .tl-item { margin: 0; }
+    .tl-dot { display: none; }
+    .tl-link { flex-direction: row; align-items: baseline; gap: .35rem; }
+  }
+  @media (max-width: 640px) {
+    .card-grid { grid-template-columns: 1fr; }
+    h1 { transform: none; }
+  }
+  .card {
+    border: 3px solid var(--ink); border-radius: 16px; padding: 1rem 1.15rem;
+    margin: 0; scroll-margin-top: 1rem; height: 100%;
+    display: flex; flex-direction: column; background: var(--card);
+    box-shadow: 5px 5px 0 var(--ink);
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .card:nth-child(4n+1) { background: #fff7fb; }
+  .card:nth-child(4n+2) { background: #f3fffa; }
+  .card:nth-child(4n+3) { background: #fffbeb; }
+  .card:nth-child(4n+4) { background: #f2fbff; }
+  .card:hover {
+    transform: translate(-3px, -3px) rotate(-0.5deg);
+    box-shadow: 8px 8px 0 var(--coral);
+  }
+  .card:nth-child(even):hover {
+    transform: translate(-3px, -3px) rotate(0.5deg);
+    box-shadow: 8px 8px 0 var(--teal);
+  }
+  .card:target { outline: 3px solid var(--mango); outline-offset: 3px; }
+  .card h3 {
+    margin: 0 0 .45rem;
+    font-family: "Fredoka", "Nunito", sans-serif;
+    font-weight: 600; font-size: 1.05rem; line-height: 1.25;
+  }
+  .card h3 a { color: inherit; text-decoration: none; }
+  .card h3 a:hover { color: var(--link); text-decoration: underline; }
+  .card p { margin: 0; flex: 1; font-size: .92rem; }
+  .card .meta { margin: 0 0 .65rem; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .55rem;
+          font-size: .85rem; color: #5a5160; font-weight: 600; }
+  .src {
+    display: inline-flex; align-items: center; gap: .3rem;
+    padding: .15rem .55rem .15rem .3rem; border-radius: 10px;
+    background: #fff; color: inherit; text-decoration: none;
+    font-size: .78rem; border: 2px solid var(--ink); font-weight: 700;
+  }
+  .src:hover { background: var(--mango); color: var(--ink); }
+  .src-icon { width: 1rem; height: 1rem; flex-shrink: 0; }
+  .main > ul { padding-left: 0; list-style: none; }
+  .main > ul > li {
+    margin: .65rem 0; padding: .75rem 1rem; background: var(--paper);
+    border: 2.5px solid var(--ink); border-radius: 14px;
+    box-shadow: 3px 3px 0 var(--teal); font-weight: 600;
+  }
+  .main > ul > li:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--coral); }
+  a { color: var(--link); }
+  footer {
+    margin-top: 3rem; padding: 1rem 1.1rem; border: 3px solid var(--ink);
+    border-radius: 16px; background: var(--ink); color: #ffe8a3;
+    font-size: .9rem; font-weight: 600; box-shadow: 5px 5px 0 var(--mango);
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+  <header class="page-header">
+  <h1>AI — Trending This Week</h1>
+  
+  <nav class="section-nav" aria-label="On this page">
+    <div class="section-pills"><a class="section-pill" href="#week-brief">Brief</a><a class="section-pill" href="#trending-topics">Topics<span class="count">7</span></a><a class="section-pill" href="#notable-papers">Papers<span class="count">6</span></a><a class="section-pill" href="#top-questions">Questions<span class="count">10</span></a></div>
+  </nav>
+
+  
+  <nav class="date-nav" aria-label="Digest date">
+    <div class="date-nav-row alone">
+      <a class="nav-btn" href="../2026-11-13/">← November 13, 2026</a>
+      <div class="date-current">November 20, 2026</div>
+      <span class="nav-btn disabled" aria-disabled="true">Newer →</span>
+    </div>
+  </nav>
+
+  </header>
+  <div class="body-row">
+  <div class="main">
+  
+  <section class="week-brief" id="week-brief" aria-label="Week in brief">
+    <h2>Week in brief</h2>
+    <p class="overview">This week’s discourse centered on Anthropic’s landmark IPO and Google’s rapid Gemini “element” releases (Hydrogen, Carbon, Neon), alongside frontier claims from Claude Fable and GPT-6.2 Astra in physics, math, and spatial reasoning. Reddit also lit up over model-release fatigue, benchmark leaderboards, and whether labs are benchmaxxing harnesses rather than models. Parallel threads covered agentic work inside OpenAI and Microsoft, bank liability for third-party AI agents, ICLR 2027 rebuttal frustration, and everyday ChatGPT product pain (bans, voice changes, perceived regressions).</p>
+    
+    <p class="vs-last">
+      Same as last publish (November 13, 2026):
+      <span>0 of 7 topics</span>
+      <span>0 of 10 questions</span>
+      <span>6 of 6 papers</span>
+    </p>
+  </section>
+
+  <h2 id="trending-topics">Trending topics</h2>
+  <div class="card-grid"><div class="card" id="anthropic-ipo-and-ai-market-sentiment">
+          <div class="meta">
+            <span>12 posts</span>
+            <a class="src" href="https://reddit.com/r/singularity/comments/1y00qdz/anthropic_ipo_price_per_share_8300/" title="https://reddit.com/r/singularity/comments/1y00qdz/anthropic_ipo_price_per_share_8300/"><svg class="src-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.4c.8.7 1.7 1 2.6 1s1.8-.3 2.6-1" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/singularity</span></a> <a class="src" href="https://reddit.com/r/singularity/comments/1y0c6i9/anthropic_ipo_live_the_company_sold_980_million/" title="https://reddit.com/r/singularity/comments/1y0c6i9/anthropic_ipo_live_the_company_sold_980_million/"><svg class="src-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.4c.8.7 1.7 1 2.6 1s1.8-.3 2.6-1" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/singularity</span></a> <a class="src" href="https://reddit.com/r/artificial/comments/1y0i4z7/anthropic_raises_over_100_billion_through_ipo_and/" title="https://reddit.com/r/artificial/comments/1y0i4z7/anthropic_raises_over_100_billion_through_ipo_and/"><svg class="src-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.4c.8.7 1.7 1 2.6 1s1.8-.3 2.6-1" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/artificial</span></a>
+          </div>
+          <h3>Anthropic IPO and AI market sentiment</h3>
+          <p>Anthropic priced its IPO at $83 per share, raised over $80 billion in the primary offering plus billions more in private placements, and briefly traded at a valuation approaching $1.5 trillion before pulling back. Reddit and financial press debated whether the listing revives the “AI trade” or exposes circular financing, volatility, and Nvidia-linked wealth swings.</p>
+        </div><div class="card" id="google-gemini-4-element-models-and-release-cadence">
+          <div class="meta">
+            <span>14 posts</span>
+            <a class="src" href="https://reddit.com/r/singularity/comments/1y0awmz/google_teases_yet_another_gemini_model_drop/" title="https://reddit.com/r/singularity/comments/1y0awmz/google_teases_yet_another_gemini_model_drop/"><svg class="src-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.4c.8.7 1.7 1 2.6 1s1.8-.3 2.6-1" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/singularity</span></a> <a class="src" href="https://reddit.com/r/singularity/comments/1y0fu5q/anyone_else_confused_made_with_hydrogen/" title="https://reddit.com/r/singularity/comments/1y0fu5q/anyone_else_confused_made_with_hydrogen/"><svg class="src-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.4c.8.7 1.7 1 2.6 1s1.8-.3 2.6-1" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/singularity</span></a> <a class="src" href="https://reddit.com/r/singularity/comments/1y0jny4/gemini_neon_carbon_and_hydrogen_are_now_top_3_on/" title="https://reddit.com/r/singularity/comments/1y0jny4/gemini_neon_carbon_and_hydrogen_are_now_top_3_on/"><svg class="src-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.4c.8.7 1.7 1 2.6 1s1.8-.3 2.6-1" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/singularity</span></a>
+          </div>
+          <h3>Google Gemini 4 element models and release cadence</h3>
+          <p>Google’s staggered Gemini drops—Hydrogen, Carbon, Neon—dominated r/singularity with jokes about naming, confusion over which model is which, and leaderboard posts on Humanity’s Sixth Sense and SimpleBench. Users compared cost-to-performance (e.g., Hydrogen vs Argon pricing) and argued Neon’s SWE-sweep gains may reflect harness changes as much as raw model quality.</p>
+        </div><div class="card" id="frontier-models-in-science-and-formal-reasoning">
+          <div class="meta">
+            <span>8 posts</span>
+            <a class="src" href="https://reddit.com/r/singularity/comments/1y0buih/fable_52_solved_two_open_problems_in_the_physics/" title="https://reddit.com/r/singularity/comments/1y0buih/fable_52_solved_two_open_problems_in_the_physics/"><svg class="src-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.4c.8.7 1.7 1 2.6 1s1.8-.3 2.6-1" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/singularity</span></a> <a class="src" href="https://reddit.com/r/singularity/comments/1y02vyl/gpt62_astra_independently_found_a_new_way_to/" title="https://reddit.com/r/singularity/comments/1y02vyl/gpt62_astra_independently_found_a_new_way_to/"><svg class="src-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.4c.8.7 1.7 1 2.6 1s1.8-.3 2.6-1" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/singularity</span></a> <a class="src" href="https://reddit.com/r/singularity/comments/1y08sql/openai_reveals_its_researchers_are_using_ai/" title="https://reddit.com/r/singularity/comments/1y08sql/openai_reveals_its_researchers_are_using_ai/"><svg class="src-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.4c.8.7 1.7 1 2.6 1s1.8-.3 2.6-1" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/singularity</span></a>
+          </div>
+          <h3>Frontier models in science and formal reasoning</h3>
+          <p>High-engagement posts claimed Claude Fable 5.2 advanced open black-hole and quantum-gravity calculations, while GPT-6.2 Astra reportedly found a new proof route for a longstanding theorem and topped spatial-reconstruction benchmarks. These stories fed the broader “can AI do real research?” narrative alongside OpenAI’s disclosure that internal researchers now lean heavily on coding agents for R&amp;D.</p>
+        </div><div class="card" id="agents-jobs-and-enterprise-ai-strategy">
+          <div class="meta">
+            <span>11 posts</span>
+            <a class="src" href="https://reddit.com/r/singularity/comments/1y0clh1/microsoft_ceo_believes_that_every_employee_will/" title="https://reddit.com/r/singularity/comments/1y0clh1/microsoft_ceo_believes_that_every_employee_will/"><svg class="src-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.4c.8.7 1.7 1 2.6 1s1.8-.3 2.6-1" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/singularity</span></a> <a class="src" href="https://reddit.com/r/singularity/comments/1y0kx9v/google_deepmind_researcher_estimates_global_ai/" title="https://reddit.com/r/singularity/comments/1y0kx9v/google_deepmind_researcher_estimates_global_ai/"><svg class="src-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.4c.8.7 1.7 1 2.6 1s1.8-.3 2.6-1" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/singularity</span></a> <a class="src" href="https://reddit.com/r/artificial/comments/1y08m7k/metas_mlengineering_agent_ran_1097_experiments_on/" title="https://reddit.com/r/artificial/comments/1y08m7k/metas_mlengineering_agent_ran_1097_experiments_on/"><svg class="src-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.4c.8.7 1.7 1 2.6 1s1.8-.3 2.6-1" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/artificial</span></a>
+          </div>
+          <h3>Agents, jobs, and enterprise AI strategy</h3>
+          <p>Microsoft’s Satya Nadella drew attention for framing a future where employees chiefly manage agents rather than execute tasks directly, tied to large workforce reductions. Posts also covered Meta’s ML-engineering agent running hundreds of experiments, DeepMind estimates of 10× annual growth in global AI compute, and production-minded agent patterns (human approval, per-step trust, duplicate-action risks).</p>
+        </div><div class="card" id="chatgpt-product-experience-and-community-culture">
+          <div class="meta">
+            <span>22 posts</span>
+            <a class="src" href="https://reddit.com/r/ChatGPT/comments/1y0w476/nonartificial_intelligence/" title="https://reddit.com/r/ChatGPT/comments/1y0w476/nonartificial_intelligence/"><svg class="src-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.4c.8.7 1.7 1 2.6 1s1.8-.3 2.6-1" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/ChatGPT</span></a> <a class="src" href="https://reddit.com/r/ChatGPT/comments/1y0su02/poor_timmy/" title="https://reddit.com/r/ChatGPT/comments/1y0su02/poor_timmy/"><svg class="src-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.4c.8.7 1.7 1 2.6 1s1.8-.3 2.6-1" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/ChatGPT</span></a> <a class="src" href="https://reddit.com/r/singularity/comments/1y0rzn2/the_default_chatgpt_model_breaks_and_goes_into_a/" title="https://reddit.com/r/singularity/comments/1y0rzn2/the_default_chatgpt_model_breaks_and_goes_into_a/"><svg class="src-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.4c.8.7 1.7 1 2.6 1s1.8-.3 2.6-1" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/singularity</span></a>
+          </div>
+          <h3>ChatGPT product experience and community culture</h3>
+          <p>r/ChatGPT’s top post riffed on “Non-Artificial Intelligence,” while other viral threads covered memes, late-night companion chat, and glitches such as models spiraling on specific Chinese phrases. A steady undercurrent complained about perceived dumber or lazier GPT versions, Standard Voice retirement, account bans, and odd client behavior (screen recording, ghost prompts).</p>
+        </div><div class="card" id="policy-infrastructure-and-ai-liability">
+          <div class="meta">
+            <span>9 posts</span>
+            <a class="src" href="https://reddit.com/r/artificial/comments/1y0qjc9/incoming_texas_governor_gina_hinojosa_i_will_have/" title="https://reddit.com/r/artificial/comments/1y0qjc9/incoming_texas_governor_gina_hinojosa_i_will_have/"><svg class="src-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.4c.8.7 1.7 1 2.6 1s1.8-.3 2.6-1" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/artificial</span></a> <a class="src" href="https://reddit.com/r/artificial/comments/1y04jv1/citi_pnc_and_citizens_tell_customers_they_are/" title="https://reddit.com/r/artificial/comments/1y04jv1/citi_pnc_and_citizens_tell_customers_they_are/"><svg class="src-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.4c.8.7 1.7 1 2.6 1s1.8-.3 2.6-1" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/artificial</span></a> <a class="src" href="https://reddit.com/r/artificial/comments/1y09d7j/uk_mps_want_to_criminalise_the_misuse_of_ai/" title="https://reddit.com/r/artificial/comments/1y09d7j/uk_mps_want_to_criminalise_the_misuse_of_ai/"><svg class="src-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.4c.8.7 1.7 1 2.6 1s1.8-.3 2.6-1" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/artificial</span></a>
+          </div>
+          <h3>Policy, infrastructure, and AI liability</h3>
+          <p>Incoming Texas leadership floated moratoriums on new data-center permits; UK MPs pushed criminal penalties for AI misuse; and major banks updated terms so customers may be liable for actions taken by hacked or misbehaving third-party AI agents on their accounts. California’s “AI kill switch” rhetoric and debates over disclosing Chinese-model use in corporate stacks appeared in parallel.</p>
+        </div><div class="card" id="iclr-2027-and-academic-conference-friction">
+          <div class="meta">
+            <span>18 posts</span>
+            <a class="src" href="https://reddit.com/r/MachineLearning/comments/1xztgi9/conference_locations_d/" title="https://reddit.com/r/MachineLearning/comments/1xztgi9/conference_locations_d/"><svg class="src-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.4c.8.7 1.7 1 2.6 1s1.8-.3 2.6-1" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/MachineLearning</span></a> <a class="src" href="https://reddit.com/r/MachineLearning/comments/1y0y3rs/iclr_is_deleting_ai_generated_reviews_and_dr_ai/" title="https://reddit.com/r/MachineLearning/comments/1y0y3rs/iclr_is_deleting_ai_generated_reviews_and_dr_ai/"><svg class="src-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.4c.8.7 1.7 1 2.6 1s1.8-.3 2.6-1" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/MachineLearning</span></a> <a class="src" href="https://reddit.com/r/MachineLearning/comments/1xz0020/iclr_2027_rebuttal_two_of_three_reviewers_havent/" title="https://reddit.com/r/MachineLearning/comments/1xz0020/iclr_2027_rebuttal_two_of_three_reviewers_havent/"><svg class="src-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#FF4500"/><circle cx="7.2" cy="10.2" r="1.35" fill="#fff"/><circle cx="12.8" cy="10.2" r="1.35" fill="#fff"/><path d="M7.4 12.4c.8.7 1.7 1 2.6 1s1.8-.3 2.6-1" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg><span>r/MachineLearning</span></a>
+          </div>
+          <h3>ICLR 2027 and academic conference friction</h3>
+          <p>Machine learning researchers flooded the subreddit with rebuttal-period anxiety: silent reviewers, desk rejects for co-authors’ poor reviewing, suspected AI-written reviews, and score math around ~2.67 borderlines. A separate thread questioned ICML 2027 in Rio over safety and inclusion concerns, reflecting broader unease about where the field meets globally.</p>
+        </div></div>
+
+  <h2 id="notable-papers">Notable papers <span style="font-size:.7em;font-weight:600">(this week)</span></h2>
+  <div class="card-grid"><div class="card">
+          <h3><a href="https://arxiv.org/abs/2608.06301v1">HarnessOpt-Bench: Evaluating LLMs at Harness Optimization</a></h3>
+          <p>Introduces a benchmark for how well LLMs can iteratively improve the surrounding agent harness—prompts, tools, control flow, and memory—rather than only raw model weights. Treats harness tuning as a first-class capability for agentic deployments.</p>
+        </div><div class="card">
+          <h3><a href="https://arxiv.org/abs/2608.06346v1">TRAJDEBUG: Tracing Error Lifecycle to Identify Critical Failures in Long-Horizon Agent Trajectories</a></h3>
+          <p>Targets debugging in long agent runs by locating the earliest trajectory step that causally leads to final failure, instead of only scoring outcomes. Aims to make cascading agent errors easier to attribute and fix.</p>
+        </div><div class="card">
+          <h3><a href="https://arxiv.org/abs/2608.06370v1">The Bitter Lesson of Tool Calling</a></h3>
+          <p>Empirically compares programmatic tool use (code that chains and parallelizes calls) against classic JSON tool-calling on a standard benchmark across model generations. Connects to the community debate on why CodeAct-style patterns have not dominated production stacks.</p>
+        </div><div class="card">
+          <h3><a href="https://arxiv.org/abs/2608.06305v1">Beyond Top-K: Replacing Black-Box Retrieval with Interpretable Agentic Operations</a></h3>
+          <p>Argues that chunk-and-embed top-k retrieval breaks on table-heavy financial and regulatory documents, and proposes measurable agentic document operations as an alternative. Relevant to practitioners building RAG over structured long reports.</p>
+        </div><div class="card">
+          <h3><a href="https://arxiv.org/abs/2608.06296v1">On-Policy Self-Distillation without Any Supervision</a></h3>
+          <p>Shows post-training self-distillation can run on-policy without external labels, environment rewards, or a larger teacher model. Pushes toward genuinely self-contained refinement loops for LLMs.</p>
+        </div><div class="card">
+          <h3><a href="https://arxiv.org/abs/2608.06353v1">Resourced Authority: A Mechanism-Design Model for Participatory Governance of Deployed AI Agents</a></h3>
+          <p>Formalizes ongoing governance of deployed agents through resource budgets so authorization is enforced by compute limits rather than policy text alone. Aligns with production threads on fail-closed agent authorization and governance.</p>
+        </div></div>
+
+  <h2 id="top-questions">Top questions</h2>
+  <ul><li><a href="https://reddit.com/r/singularity/comments/1y0fu5q/anyone_else_confused_made_with_hydrogen/">Why are Google’s Gemini models named after periodic-table elements, and how are users supposed to tell Hydrogen, Carbon, Neon, and future drops apart?</a></li><li><a href="https://reddit.com/r/MachineLearning/comments/1xynl4o/current_ml_phd_students_would_you_still_choose_to/">If you could go back 2–3 years, would current ML PhD students still choose an ML PhD over industry or another path?</a></li><li><a href="https://reddit.com/r/artificial/comments/1y04jv1/citi_pnc_and_citizens_tell_customers_they_are/">Are major banks really making customers liable for everything a third-party AI agent does in their accounts—even if the agent is hacked or ignores instructions?</a></li><li><a href="https://reddit.com/r/singularity/comments/1y0clh1/microsoft_ceo_believes_that_every_employee_will/">Does Microsoft’s vision—that every employee will eventually manage agents instead of doing the work directly—match how people expect their jobs to change?</a></li><li><a href="https://reddit.com/r/MachineLearning/comments/1xymxsq/iclr_reviewer_radio_silence_what_is_the_actual/">When ICLR reviewers never reply to a rebuttal, do area chairs actually weigh the authors’ responses for borderline papers?</a></li><li><a href="https://reddit.com/r/singularity/comments/1y0b0zf/caltech_math_professor_no_longer_grades_homework/">Is it reasonable to skip grading homework when everyone in a hard math class is using AI— and what should assessment look like instead?</a></li><li><a href="https://reddit.com/r/singularity/comments/1y0qgm2/how_do_you_feel_about_transhumanism_will_you/">How do you feel about transhumanism, and would you support it when more capable augmentation becomes available?</a></li><li><a href="https://reddit.com/r/ChatGPT/comments/1y0yu31/how_often_do_you_use_chatgpt_at_this_point_i/">With Gemini handling general queries and Claude handling coding, is there still a reason to open ChatGPT for day-to-day use?</a></li><li><a href="https://reddit.com/r/singularity/comments/1y0uybk/should_i_drop_college_now_since_ai_is_better/">Should students drop or rethink college when frontier AI seems to outperform human study on many tasks?</a></li><li><a href="https://reddit.com/r/LangChain/comments/1xvql65/how_do_you_catch_duplicate_emails_or_bookings/">When building LangGraph or LangChain agents in production, how do you stop duplicate bookings, emails, or refunds after crashes and retries?</a></li></ul>
+  <footer>
+    Sourced from public Reddit AI communities, Google News, and arXiv
+    (cs.AI / cs.LG / cs.CL), summarized by AI. Links go to the original posts,
+    articles, and papers.
+  </footer>
+  </div>
+  
+  <aside class="timeline-rail" aria-label="Published digests">
+    <div class="timeline-card">
+      <div class="timeline-title">Timeline</div>
+      <ol class="timeline"><li class="tl-item current"><span class="tl-dot" aria-hidden="true"></span><span class="tl-link"><span class="tl-date">Nov 20</span><span class="tl-year">2026</span></span></li><li class="tl-item"><span class="tl-dot" aria-hidden="true"></span><a class="tl-link" href="../2026-11-13/"><span class="tl-date">Nov 13</span><span class="tl-year">2026</span></a></li><li class="tl-item"><span class="tl-dot" aria-hidden="true"></span><a class="tl-link" href="../2026-11-06/"><span class="tl-date">Nov 06</span><span class="tl-year">2026</span></a></li><li class="tl-item"><span class="tl-dot" aria-hidden="true"></span><a class="tl-link" href="../2026-10-30/"><span class="tl-date">Oct 30</span><span class="tl-year">2026</span></a></li><li class="tl-item"><span class="tl-dot" aria-hidden="true"></span><a class="tl-link" href="../2026-10-23/"><span class="tl-date">Oct 23</span><span class="tl-year">2026</span></a></li><li class="tl-item"><span class="tl-dot" aria-hidden="true"></span><a class="tl-link" href="../2026-10-16/"><span class="tl-date">Oct 16</span><span class="tl-year">2026</span></a></li><li class="tl-item"><span class="tl-dot" aria-hidden="true"></span><a class="tl-link" href="../2026-10-09/"><span class="tl-date">Oct 09</span><span class="tl-year">2026</span></a></li><li class="tl-item"><span class="tl-dot" aria-hidden="true"></span><a class="tl-link" href="../2026-10-02/"><span class="tl-date">Oct 02</span><span class="tl-year">2026</span></a></li><li class="tl-item"><span class="tl-dot" aria-hidden="true"></span><a class="tl-link" href="../2026-09-25/"><span class="tl-date">Sep 25</span><span class="tl-year">2026</span></a></li><li class="tl-item"><span class="tl-dot" aria-hidden="true"></span><a class="tl-link" href="../2026-09-18/"><span class="tl-date">Sep 18</span><span class="tl-year">2026</span></a></li><li class="tl-item"><span class="tl-dot" aria-hidden="true"></span><a class="tl-link" href="../2026-09-11/"><span class="tl-date">Sep 11</span><span class="tl-year">2026</span></a></li><li class="tl-item"><span class="tl-dot" aria-hidden="true"></span><a class="tl-link" href="../2026-09-04/"><span class="tl-date">Sep 04</span><span class="tl-year">2026</span></a></li><li class="tl-item"><span class="tl-dot" aria-hidden="true"></span><a class="tl-link" href="../2026-08-28/"><span class="tl-date">Aug 28</span><span class="tl-year">2026</span></a></li><li class="tl-item"><span class="tl-dot" aria-hidden="true"></span><a class="tl-link" href="../2026-08-21/"><span class="tl-date">Aug 21</span><span class="tl-year">2026</span></a></li><li class="tl-item"><span class="tl-dot" aria-hidden="true"></span><a class="tl-link" href="../2026-08-14/"><span class="tl-date">Aug 14</span><span class="tl-year">2026</span></a></li><li class="tl-item"><span class="tl-dot" aria-hidden="true"></span><a class="tl-link" href="../2026-08-08/"><span class="tl-date">Aug 08</span><span class="tl-year">2026</span></a></li></ol>
+    </div>
+  </aside>
+
+  </div>
+  </div>
+</body>
+</html>
