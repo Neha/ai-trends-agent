@@ -1,0 +1,148 @@
+{
+  "overview": "This week\u2019s discussion was dominated by proposed U.S. legislation that would register uploads and downloads of powerful open models on Hugging Face and GitHub, framed alongside viral \u201csave your weights\u201d sentiment and analogies to software bootlegging. The Qwen4-35B stack drew heavy community energy: community finetunes (Unbound, Swift, ThinkingCap), aggressive quants and speed hacks, and local agent demos. OpenAI\u2019s GPT-6.3 Astra rollout landed amid ongoing ChatGPT complaints about model regressions, removed personas, and voice or UI changes. Notable papers in the feed were mostly shared as links or removed posts; the digest leaves that slot empty for the weekly paper pick.",
+  "trending_topics": [
+    {
+      "topic": "Open-weights regulation and preservation",
+      "summary": "The TRACE Act and related bills sparked urgent threads about mandatory KYC on model hosts, fines, and downloading models before restrictions bite. High-engagement posts urged archiving weights, magnet links, and resistance narratives tying safety lobbying to limits on local AI.",
+      "post_count": 6,
+      "example_urls": [
+        "https://reddit.com/r/LocalLLaMA/comments/1yi9qw5/save_it/",
+        "https://reddit.com/r/LocalLLaMA/comments/1yi8zs8/future_of_regulated_openweights/",
+        "https://reddit.com/r/LocalLLaMA/comments/1yichxu/pending_legislation_download_while_you_can/"
+      ]
+    },
+    {
+      "topic": "Qwen4-35B community releases and tuning",
+      "summary": "Unbound v1.3, Swift-Qwen4, ThinkingCap, and Lucid LoRA addressed empty replies, thinking-token bloat, agentic coding drift, and benchmarks. Threads celebrated Qwen4 as a practical local frontier on 24GB Macs while debating long-context recall limits near 950k tokens.",
+      "post_count": 14,
+      "example_urls": [
+        "https://reddit.com/r/LocalLLaMA/comments/1yic15z/qwen435ba3bunbound_v13_is_out_no_more_empty/",
+        "https://reddit.com/r/LocalLLaMA/comments/1yiikme/swiftqwen435ba3b_looks_pretty_legit_scores_better/",
+        "https://reddit.com/r/LocalLLaMA/comments/1yidy90/qwen435ba3bunboundlucid_antihallucination_lora/"
+      ]
+    },
+    {
+      "topic": "Quantization, speed, and local inference hacks",
+      "summary": "Community engineers stripped MoE lookup tables, shipped 3-bit quants under 16GB, tuned MTP drafters, and pushed GLM 5.3 past ~49 tok/s on Mac Studio. Benchmark threads compared Strix Halo RAM tiers and Mini PC clusters for coding agents.",
+      "post_count": 8,
+      "example_urls": [
+        "https://reddit.com/r/LocalLLaMA/comments/1yifaq5/i_removed_qwen435b_41_gb_lookup_table_for_under/",
+        "https://reddit.com/r/LocalLLaMA/comments/1yie13b/i_pushed_glm_53_from_20_toks_to_49_tokss_on_a/",
+        "https://reddit.com/r/LocalLLaMA/comments/1yiclcq/128_gb_vs_256_gb_vs_512_gb_real_coding_agents/"
+      ]
+    },
+    {
+      "topic": "GPT-6.3 Astra and ChatGPT product friction",
+      "summary": "News and r/ChatGPT threads tracked Astra\u2019s rollout as a response to lukewarm GPT-6.2 reception, while users reported Sol/Astra regressions, shorter effective context, flagging, and retirement of Standard Voice and the \u201cMonday\u201d persona.",
+      "post_count": 12,
+      "example_urls": [
+        "https://reddit.com/r/ChatGPT/comments/1yilaol/gpt_63_astra_release/",
+        "https://reddit.com/r/ChatGPT/comments/1yijrd8/astra_63_rolling_out/",
+        "https://reddit.com/r/ChatGPT/comments/1yig0fw/model_issues/"
+      ]
+    },
+    {
+      "topic": "Local speech-to-speech and translation",
+      "summary": "open-cascade plus Gemma persona voice won blind tests against GPT-Live for humanlike local calls. Separately, browser extensions for live JP/KO/ZH video translation via llama.cpp drew interest as privacy-preserving alternatives to cloud live translation.",
+      "post_count": 2,
+      "example_urls": [
+        "https://reddit.com/r/LocalLLaMA/comments/1yide9i/gemma431bpersonavoice_opencascade_opensource/",
+        "https://reddit.com/r/LocalLLaMA/comments/1yiiajf/i_made_a_local_browser_extension_to_translate/"
+      ]
+    },
+    {
+      "topic": "When not to use LLMs and pipeline design",
+      "summary": "A widely shared startup story replaced an LLM car-feature extractor with a classic classifier after cost and reliability pain. ML subreddit debate asked whether staged heterogeneous models beat one frontier model under the same inference budget.",
+      "post_count": 3,
+      "example_urls": [
+        "https://reddit.com/r/MachineLearning/comments/1ygulyh/ditched_llm_for_a_classification_model_p/",
+        "https://reddit.com/r/MachineLearning/comments/1yhh74l/can_a_heterogeneous_model_pipeline_outperform_a/",
+        "https://reddit.com/r/LocalLLaMA/comments/1yicbo1/context_dumbness_window/"
+      ]
+    },
+    {
+      "topic": "Industry risk, policy, and flagship model news",
+      "summary": "Headlines covered Anthropic\u2019s updated catastrophic-risk assessment and cofounder stock gifts, OpenAI\u2019s GPT-6.3 Astra launch and China subsidiary moves, and broader pieces on AI energy use, Ed Department AI screening, and investor AI anxiety.",
+      "post_count": 5,
+      "example_urls": [
+        "https://news.google.com/rss/articles/CBMipwFBVV95cUxNZ1BHMWVqeE1SQmJWUXRXM2FsaGJnQ3h5cjRUallEOUpEQmhFS0ljaFp4ZF8wRmtrMlU1YWQ1QmV1ZkE0V3BJc1QtSV91T2dxRDlEdmphdVBNbFA3cjZuRV9XZWRBYjBKOE40WklTX2wzakN2dy1MQkk2b2VITVNXUC05Q09yOXUzYzRJaXA0YUZGREdrQkxzUjZRWHRzY3ZMN3hvdkxNYw?oc=5",
+        "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQdzA2Q2pEX0ZhQVV6Q1hUenV2cDRUd3lmZXhxV0VkY2xMd2luZURqQS10RnhJYWFVUFY3NGtJX3llSVBLMkhTaHRLeDdieldWdjhQbUwyRU5iOXJZV3QxblJINzVIVnh3U3hCT2NhdkQwXzRPRTdGZmdlZmxyTjJ2Y3FJeUpwQm04ZFB1d19kdWFtY2taSXJHTmd3ajg0bUs4eTZ3dllfQjdQQjNWMzFyRzIwd2d5M2hH?oc=5",
+        "https://reddit.com/r/LocalLLaMA/comments/1yil61j/people_who_lie_about_llms_for_a_living_debunking/"
+      ]
+    }
+  ],
+  "top_questions": [
+    {
+      "question": "How will regulated open-weights regimes play out compared to old software bootleg culture\u2014and what should builders do now?",
+      "source_url": "https://reddit.com/r/LocalLLaMA/comments/1yi8zs8/future_of_regulated_openweights/"
+    },
+    {
+      "question": "What do the TRACE Act and related bills mean for anonymously uploading or downloading powerful open models on Hugging Face and GitHub?",
+      "source_url": "https://reddit.com/r/LocalLLaMA/comments/1yichxu/pending_legislation_download_while_you_can/"
+    },
+    {
+      "question": "After how many tokens do open models (especially Qwen4 and QFN) start getting noticeably worse, and does KV-cache quantization affect that \u201cdumbness window\u201d?",
+      "source_url": "https://reddit.com/r/LocalLLaMA/comments/1yicbo1/context_dumbness_window/"
+    },
+    {
+      "question": "Is weight-space programming actually useful in practice versus fine-tuning or using frontier APIs?",
+      "source_url": "https://reddit.com/r/MachineLearning/comments/1yhzheb/is_weight_space_programming_actually_useful_in/"
+    },
+    {
+      "question": "Can a heterogeneous multi-model pipeline outperform a single frontier model under the same total inference budget?",
+      "source_url": "https://reddit.com/r/MachineLearning/comments/1yhh74l/can_a_heterogeneous_model_pipeline_outperform_a/"
+    },
+    {
+      "question": "What should people realistically expect from Qwen4 27B compared to prior Qwen 3.x local favorites?",
+      "source_url": "https://reddit.com/r/LocalLLaMA/comments/1yigmx8/not_sure_what_to_expect_from_qwen_4_27b/"
+    },
+    {
+      "question": "How are ICLR 2027 area chairs treating papers with around a 2.67 average score\u2014still competitive or mostly reject?",
+      "source_url": "https://reddit.com/r/MachineLearning/comments/1ygklo3/iclr_2027_area_chairs_how_are_you_handling_267/"
+    },
+    {
+      "question": "Is ChatGPT flagging or throttling benign conversations (e.g. fiction discussion) for others right now?",
+      "source_url": "https://reddit.com/r/ChatGPT/comments/1yijujq/is_chatgpt_flagging_messages_for_anyone_else/"
+    },
+    {
+      "question": "Why does ChatGPT hit context limits far below the advertised token cap even with history and search disabled?",
+      "source_url": "https://reddit.com/r/ChatGPT/comments/1yilfew/context_window_full/"
+    },
+    {
+      "question": "Are there open-source local harnesses that approach Grok-bot / Claude-style agent products in capability?",
+      "source_url": "https://reddit.com/r/LocalLLaMA/comments/1yigzyv/grok_botclaude_duetemuse_harness/"
+    }
+  ],
+  "notable_papers": [
+    {
+      "title": "HarnessOpt-Bench: Evaluating LLMs at Harness Optimization",
+      "summary": "Introduces a benchmark for how well LLMs can iteratively improve the surrounding agent harness\u2014prompts, tools, control flow, and memory\u2014rather than only raw model weights. Treats harness tuning as a first-class capability for agentic deployments.",
+      "url": "https://arxiv.org/abs/2608.06301v1"
+    },
+    {
+      "title": "TRAJDEBUG: Tracing Error Lifecycle to Identify Critical Failures in Long-Horizon Agent Trajectories",
+      "summary": "Targets debugging in long agent runs by locating the earliest trajectory step that causally leads to final failure, instead of only scoring outcomes. Aims to make cascading agent errors easier to attribute and fix.",
+      "url": "https://arxiv.org/abs/2608.06346v1"
+    },
+    {
+      "title": "The Bitter Lesson of Tool Calling",
+      "summary": "Empirically compares programmatic tool use (code that chains and parallelizes calls) against classic JSON tool-calling on a standard benchmark across model generations. Connects to the community debate on why CodeAct-style patterns have not dominated production stacks.",
+      "url": "https://arxiv.org/abs/2608.06370v1"
+    },
+    {
+      "title": "Beyond Top-K: Replacing Black-Box Retrieval with Interpretable Agentic Operations",
+      "summary": "Argues that chunk-and-embed top-k retrieval breaks on table-heavy financial and regulatory documents, and proposes measurable agentic document operations as an alternative. Relevant to practitioners building RAG over structured long reports.",
+      "url": "https://arxiv.org/abs/2608.06305v1"
+    },
+    {
+      "title": "On-Policy Self-Distillation without Any Supervision",
+      "summary": "Shows post-training self-distillation can run on-policy without external labels, environment rewards, or a larger teacher model. Pushes toward genuinely self-contained refinement loops for LLMs.",
+      "url": "https://arxiv.org/abs/2608.06296v1"
+    },
+    {
+      "title": "Resourced Authority: A Mechanism-Design Model for Participatory Governance of Deployed AI Agents",
+      "summary": "Formalizes ongoing governance of deployed agents through resource budgets so authorization is enforced by compute limits rather than policy text alone. Aligns with production threads on fail-closed agent authorization and governance.",
+      "url": "https://arxiv.org/abs/2608.06353v1"
+    }
+  ]
+}
